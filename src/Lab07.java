@@ -14,6 +14,7 @@ import javafx.animation.SequentialTransition;
 import javafx.animation.TranslateTransition;
 import javafx.application.Application;
 import javafx.scene.Scene;
+import javafx.scene.control.Button;
 import javafx.scene.layout.Pane;
 import javafx.scene.paint.Color;
 import javafx.scene.shape.Circle;
@@ -43,6 +44,25 @@ public class Lab07 extends Application {
     public void start(Stage stage) {
         Pane root = new Pane();
         
+        Button startBtn = new Button("Start");
+        Button resetBtn = new Button("Reset");
+        Button exitBtn = new Button("Exit");
+        
+        startBtn.setTranslateX(300);
+        startBtn.setTranslateY(720);
+        startBtn.setScaleX(2);
+        startBtn.setScaleY(2);
+        
+        resetBtn.setTranslateX(400);
+        resetBtn.setTranslateY(720);
+        resetBtn.setScaleX(2);
+        resetBtn.setScaleY(2);
+        
+        exitBtn.setTranslateX(500);
+        exitBtn.setTranslateY(720);
+        exitBtn.setScaleX(2);
+        exitBtn.setScaleY(2);
+        
         Circle objectA = new Circle();
         objectA.setRadius(30);
         objectA.setLayoutX(50);
@@ -68,7 +88,6 @@ public class Lab07 extends Application {
         pathTrans.setPath(path);
         pathTrans.setDuration(Duration.millis(8000));
         pathTrans.setInterpolator(Interpolator.LINEAR);
-        pathTrans.play();
         
         FadeTransition fadeTrans = new FadeTransition();
         fadeTrans.setNode(objectB);
@@ -99,9 +118,23 @@ public class Lab07 extends Application {
         translateTrans.setToY(-150);
         
         SequentialTransition seqTrans = new SequentialTransition(fadeTrans, scaleTrans, rotateTrans, translateTrans);
-        seqTrans.play();
         
-        root.getChildren().addAll(objectA, objectB);
+        startBtn.setOnAction(e -> {
+            pathTrans.play();
+            seqTrans.play();
+        });
+        
+        resetBtn.setOnAction(e -> {
+            pathTrans.playFrom(Duration.ZERO);
+            seqTrans.playFrom(Duration.ZERO);
+        });
+        
+        exitBtn.setOnAction(e -> {
+            pathTrans.stop();
+            seqTrans.stop();
+        });
+        
+        root.getChildren().addAll(objectA, objectB, startBtn, resetBtn, exitBtn);
         
         Scene scene = new Scene(root, 800, 800);
         
